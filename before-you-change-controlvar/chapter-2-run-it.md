@@ -8,8 +8,8 @@ reload, and you know the two things that stop it when they are wrong.
 **The whole stack in Docker, with demo data.** This is the quickest way to see the product. From the
 repository root, `docker compose up -d --wait` builds the API and dashboard images from source, starts
 four containers (PostgreSQL, Redis, the API and the dashboard), and creates and seeds the database on the
-way. The dashboard is on http://localhost:3000, the API on http://localhost:8000 and its documentation at
-http://localhost:8000/api/v1/docs. The demo account is `admin@demo.com` with the password `Demo1234!`.
+way. The dashboard is on `http://localhost:3000`, the API on `http://localhost:8000` and its documentation at
+`http://localhost:8000/api/v1/docs`. The demo account is `admin@demo.com` with the password `Demo1234!`.
 `docker compose down -v` removes it all again, volumes included. This stack is for your own machine: it
 runs with development settings and publishes its ports on `127.0.0.1` only.
 
@@ -84,8 +84,8 @@ foreign keys at import time, and the migrations reflect whatever schema it names
 ## The demo apps
 
 Two demo applications drive the platform through the public SDK path, as a customer's app would:
-**ShopLab**, a storefront (`demo/shoplab`, http://localhost:3200), and **StreamPulse**, a phone drawn in a
-web page (`demo/streampulse`, http://localhost:3300). `./demo/setup-local.sh` seeds the demo data and
+**ShopLab**, a storefront (`demo/shoplab`, `http://localhost:3200`), and **StreamPulse**, a phone drawn in a
+web page (`demo/streampulse`, `http://localhost:3300`). `./demo/setup-local.sh` seeds the demo data and
 starts the API, the dashboard, both apps and their traffic simulators. `make demo` builds the images and
 runs the whole stack in Docker, the two demo apps included. `demo/DEMO_GUIDE.md` walks through them.
 
@@ -101,12 +101,12 @@ runs the whole stack in Docker, the two demo apps included. `demo/DEMO_GUIDE.md`
    curl -s localhost:8000/api/v1/auth/me -H "Authorization: Bearer $TOKEN" | jq .role
    ```
 
-   It prints `"ADMIN"`. Open http://localhost:3000 and sign in with the same account. Ask the API which
+   It prints `"ADMIN"`. Open `http://localhost:3000` and sign in with the same account. Ask the API which
    profile it runs with `curl -s localhost:8000/api/v1/modules | jq`. Then stop it with
    `docker compose down -v`, so its ports are free for the next step.
 
 2. Run the development setup: `make venv install`, then `make dev`. In a second shell, `make web`.
-   Open http://localhost:3100 and sign in as `admin@example.com` with the password `admin`.
+   Open `http://localhost:3100` and sign in as `admin@example.com` with the password `admin`.
 
 3. Watch the refusal. In a third shell, start the API on another port with `ENVIRONMENT` removed:
 
